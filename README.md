@@ -110,7 +110,7 @@ of the mod.
 
 ## more kingdom hearts stuff
 
-- [Friends May Cry](https://github.com/dexedrne/friends-may-cry) adds Xion and Axel’s movesets, campaign character switching in Friends Are Everything, and Arena Practice and Network Versus. [Windows Arena Preview 48](https://github.com/dexedrne/friends-may-cry/releases/tag/v0.1.6-preview.48)
+- [Friends May Cry](https://github.com/dexedrne/friends-may-cry) adds Xion and Axel’s movesets, campaign character switching in Friends Are Everything, and Arena Practice and Network Versus. [Windows Arena Preview 49](https://github.com/dexedrne/friends-may-cry/releases/tag/v0.1.6-preview.49)
 - [Roxas May Cry](https://github.com/dexedrne/roxas-may-cry): the Roxas campaign played to the end, built on your PC from your own game files
 - [NMC Fixed](https://github.com/dexedrne/NMC-Fixed): the original mod with every fix and addition, for the Steam version through OpenKH
 - [nmc-decomposed](https://github.com/dexedrne/nmc-decomposed): the mod as readable patches, rebuilt from your own copy of the game
