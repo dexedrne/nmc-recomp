@@ -77,18 +77,20 @@ Everything below is presentation or an opt-in extra; with a switch unset the gam
 
 ## Building
 
-First run `python3 tools/publish/prepare_sources.py OUTPUT --exe FILE --mod DIR --data DIR` in the checkout. Use the resulting private sources to build. The data directory is the baked English PC tree.
-
-First run `python3 tools/publish/prepare_sources.py OUTPUT --exe FILE --mod DIR --data DIR` in the checkout. Use the resulting private sources to build. The data directory is the baked English PC tree.
-
-You need your own copy of *Kingdom Hearts HD 1.5+2.5 ReMIX* for PC and of the Nobody May Cry mod. A work tree needs, next to these
-sources, the lifted C and the game's data tree, both made locally from those copies. In the build layout, generate runtime/xion_fields.inc with tools/runtime/xion_fields.py using your local data. On Linux:
+From the repository root, expand the source templates using your PC KH2 executable, your extracted Nobody May Cry mod, and your baked English PC data tree. Choose a new output directory outside the checkout. Each byte range is checked against its expected SHA-256 before the private sources are written.
 
 ```sh
-make -j8                                         # identity address mode
-make XLATE=2                                     # bias mode: the Apple address model, on Linux
-KH_EXE=$PWD/pc/kh2fm.exe ./khnmc --selftest
-tools/route_batch.sh -n 4 -j 2 -d cycle -g 7000 -s 600 -o <dir>
+python3 tools/publish/prepare_sources.py ../nmc-private --exe "$KH_EXE" --mod "$NMC_MOD" --data "$KH_DATA"
+```
+
+The build also needs the lifted game code and runtime support. In a prepared Linux build workspace, the Makefile from `runtime/win64/Makefile` sits at the workspace root, the expanded runtime sources are under `runtime/`, and the runtime tools are under `tools/`. The Makefile expects `lifted/` and `lifter-rt/` beside them. Run these commands from that workspace.
+
+```sh
+python3 tools/xion_fields.py "$KH_DATA" xion-fields.json runtime/xion_fields.inc
+make -j8
+KH_EXE="$PWD/pc/kh2fm.exe" ./khnmc --selftest
+make XLATE=2
+tools/route_batch.sh -b ./khnmc-x2-objcopy -n 4 -j 2 -d cycle -g 7000 -s 600 -o run-batch/field-check
 ```
 
 The iPhone build runs on a Mac with Xcode (`tools/runtime/ios/`, see `docs/APPLE-PLAN.md`).
@@ -108,8 +110,9 @@ of the mod.
 
 ## more kingdom hearts stuff
 
+- [Friends May Cry](https://github.com/dexedrne/friends-may-cry) adds Xion and Axel’s movesets, campaign character switching in Friends Are Everything, and Arena Practice and Network Versus. [Windows Arena Preview 48](https://github.com/dexedrne/friends-may-cry/releases/tag/v0.1.6-preview.48)
 - [Roxas May Cry](https://github.com/dexedrne/roxas-may-cry): the Roxas campaign played to the end, built on your PC from your own game files
 - [NMC Fixed](https://github.com/dexedrne/NMC-Fixed): the original mod with every fix and addition, for the Steam version through OpenKH
 - [nmc-decomposed](https://github.com/dexedrne/nmc-decomposed): the mod as readable patches, rebuilt from your own copy of the game
 - [kh2fm-save-converter](https://github.com/dexedrne/kh2fm-save-converter): bring a PS2 (PCSX2) Final Mix save into the Steam version
-- [358/2 Days on iPhone](https://github.com/dexedrne/khdays-port/tree/ios) (work in progress): the native Days port brought to iPhone and iPad, dual screens, touch and controllers
+- [358/2 Days on iPhone](https://github.com/dexedrne/khdays-port/tree/ios) (work in progress): the [native Days PC port](https://github.com/dexedrne/khdays-port) on iPhone and iPad, with single-screen play, touch, and controller support
